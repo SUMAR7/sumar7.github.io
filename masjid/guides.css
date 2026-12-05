@@ -1,0 +1,66 @@
+/* Masjid app pages (www.sumartech.com/masjid/): the app's green on a light page, readable on a phone and a laptop. No scripts. */
+@font-face { font-family: 'Nastaliq'; src: url(fonts/nastaliq-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+:root { --brand: #0B7D55; --brand-2: #2BAE7B; --ink: #14211c; --muted: #58675f; --bg: #F2F7F3; --card: #fff; --line: #dbe7df; --warn-bg: #FFF3D6; --warn-line: #EBCF8A; color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+body.lang-ur { font-family: 'Nastaliq', 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; line-height: 2.3; font-size: 17px; }
+a { color: var(--brand); }
+img { max-width: 100%; height: auto; }
+.top { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font: 800 20px/1 system-ui, sans-serif; }
+.lang-ur .logo { font: 400 20px/1.8 'Nastaliq', 'Noto Nastaliq Urdu', serif; }
+.logo img { border-radius: 8px; background: #fff; }
+.langs { display: flex; gap: 6px; flex-wrap: wrap; font-family: system-ui, sans-serif; line-height: 1.6; }
+.langs a, .langs b { color: #fff; text-decoration: none; padding: 2px 12px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 15px; }
+.langs b { background: #fff; color: var(--brand); }
+main { max-width: 760px; margin: 0 auto; padding: 18px 16px 8px; }
+main::after { content: ''; display: block; clear: both; }
+.crumb { font-size: 14px; color: var(--muted); margin: 0 0 4px; }
+.crumb a { font-weight: 600; text-decoration: none; }
+h1 { font-size: clamp(25px, 4.6vw, 34px); line-height: 1.25; margin: 6px 0 10px; }
+.lang-ur h1 { line-height: 1.9; font-weight: 400; }
+h2 { font-size: 21px; line-height: 1.35; margin: 28px 0 8px; }
+.lang-ur h2 { line-height: 2; font-weight: 400; font-size: 23px; }
+h3 { font-size: 18px; margin: 20px 0 6px; }
+.lang-ur h3 { font-weight: 400; font-size: 20px; }
+.lang-ur b, .lang-ur strong, .lang-ur summary { font-weight: 400; color: #0a5c40; }
+.intro { font-size: 18px; color: var(--muted); margin: 0 0 14px; }
+.small { font-size: 14px; color: var(--muted); }
+.soon { display: inline-block; background: #e2f3ea; border: 1px solid #bfe0cf; color: #0a5c40; border-radius: 999px; padding: 2px 14px; font-weight: 700; font-size: 15px; margin: 0 0 12px; }
+ul, ol { padding-inline-start: 22px; }
+li { margin: 6px 0; }
+.shot { margin: 6px 0 14px; text-align: center; }
+.shot img { width: 320px; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 2px 10px rgb(0 0 0 / 7%); background: var(--bg); }
+@media (min-width: 720px) { .shot { float: inline-end; margin: 0 0 16px; margin-inline-start: 24px; } .shot img { width: 250px; } .steps, .faq, .app, .cards, .table, .clear { clear: both; } }
+.steps ol { list-style: none; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; background: var(--card); border-radius: 16px; padding: 12px 16px; padding-inline-start: 58px; margin: 10px 0; position: relative; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); }
+.steps li::before { content: counter(step); position: absolute; inset-inline-start: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: #fff; font: 700 16px/30px system-ui, sans-serif; text-align: center; }
+.steps li b { display: block; }
+.steps li span { display: block; color: #33423b; }
+.note, .warn { border-radius: 16px; padding: 12px 16px; margin: 14px 0; }
+.note { background: #e6f4ec; border: 1px solid #c6e2d2; }
+.warn { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+.note p, .warn p { margin: 4px 0; }
+.cards { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.cards li { background: var(--card); border-radius: 16px; padding: 12px 16px; margin: 0; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); }
+.cards a { display: block; font-weight: 700; text-decoration: none; }
+.cards span { display: block; font-size: 15px; color: var(--muted); }
+.lang-ur .cards li[lang=en] { font-family: system-ui, sans-serif; line-height: 1.6; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--card); border-radius: 14px; overflow: hidden; font-size: 16px; }
+th, td { text-align: start; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #e6f4ec; }
+.faq details { background: var(--card); border-radius: 14px; padding: 10px 16px; margin: 8px 0; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); }
+.faq summary { font-weight: 700; cursor: pointer; }
+.faq details p { margin: 8px 0 2px; }
+.app { display: flex; gap: 16px; align-items: flex-start; background: #e6f4ec; border: 1px solid #c6e2d2; border-radius: 20px; padding: 16px; margin: 30px 0 10px; }
+.app img { border-radius: 16px; flex: none; background: #fff; }
+.app h2 { margin: 0 0 4px; font-size: 19px; }
+.app p { margin: 0 0 10px; }
+.app .soon { background: #fff; margin: 0; }
+footer { max-width: 760px; margin: 0 auto; padding: 8px 16px 40px; font-size: 14px; color: var(--muted); }
+footer h2 { font-size: 16px; color: var(--ink); margin: 18px 0 6px; }
+footer nav a { display: block; padding: 4px 0; font-weight: 600; }
+.lang-ur footer nav a[lang=en] { font-family: system-ui, sans-serif; line-height: 1.6; }
+@media (max-width: 480px) { .app { flex-direction: column; } .app img { width: 48px; height: 48px; } }
