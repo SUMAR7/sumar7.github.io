@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Mars · SUMAR_TECH</title>
+<meta name="description" content="Living Mars is a cosy rocket puzzle for Android TV: land rockets of ice, lava and seeds on a tiny red planet and wake it up with seas, forests and animals. Made for the TV remote.">
+<meta name="theme-color" content="#3b2a78">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Living Mars">
+<meta property="og:description" content="Land rockets on a tiny red planet and wake it up. A cosy puzzle for your TV.">
+<meta property="og:url" content="https://www.sumartech.com/livingmars/">
+<meta property="og:image" content="https://www.sumartech.com/img/livingmars-banner.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.sumartech.com/livingmars/">
+<link rel="icon" href="../img/livingmars-icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #fff4ec; --surface: #ffffff; --ink: #2b2140; --ink-2: #6b6182; --line: #f0e3d0; --accent: #d8481a; --blue: #3a86ff;
+    --shadow: 0 1px 0 rgba(43, 33, 64, .05), 0 18px 40px -20px rgba(43, 33, 64, .3); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171327; --surface: #211c38; --ink: #f6f2ff; --ink-2: #b9b0d4; --line: #302a4f; --shadow: 0 20px 44px -20px rgba(0, 0, 0, .7); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 500 17px/1.6 "Fredoka", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .top a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
+  .hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; padding: 18px 0 40px; }
+  .hero img.banner { width: 100%; height: auto; border-radius: 24px; box-shadow: var(--shadow); }
+  .title { display: flex; gap: 14px; align-items: center; }
+  .title img { width: 68px; height: 68px; border-radius: 18px; }
+  h1 { font-weight: 700; font-size: clamp(34px, 5vw, 50px); line-height: 1.05; margin: 0; }
+  .tag { font-size: 21px; color: var(--ink-2); margin: 14px 0 8px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 16px 0 22px; }
+  .chips li { background: #ffe3d3; color: #9a3412; padding: 4px 12px; border-radius: 99px; font-size: 14px; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .chips li { background: #33215a; color: #dccbff; } }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 16px; font-weight: 600; text-decoration: none; background: var(--ink); color: var(--bg); }
+  .btn.soon { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+  h2 { font-weight: 700; font-size: 30px; margin: 40px 0 14px; }
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .shots img { width: 100%; height: auto; border-radius: 18px; box-shadow: var(--shadow); display: block; }
+  .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feat div { background: var(--surface); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); }
+  .feat b { display: block; font-size: 19px; margin-bottom: 4px; }
+  .feat p { margin: 0; color: var(--ink-2); font-size: 16px; }
+  .parents { background: var(--surface); border-radius: 24px; padding: 22px 26px; box-shadow: var(--shadow); }
+  .parents li { margin: 6px 0; }
+  footer { color: var(--ink-2); font-size: 15px; padding: 40px 0; text-align: center; }
+  @media (max-width: 780px) { .hero, .shots, .feat { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="../studio/">← SUMAR_TECH games</a><a href="privacy.html">Privacy</a></nav>
+
+  <header class="hero">
+    <div>
+      <div class="title"><img src="../img/livingmars-icon.webp" alt="" width="68" height="68"><h1>Living Mars</h1></div>
+      <p class="tag">Bring a tiny red planet to life.</p>
+      <p>Turn the planet, choose your spot and bring each rocket down softly. Ice on lava makes a sea. A sea next to dry land grows a forest. When the right places meet, animals move in and the planet's Heart wakes up.</p>
+      <ul class="chips"><li>Android TV</li><li>TV remote</li><li>Puzzle</li><li>Plays offline</li></ul>
+      <span class="btn soon">Coming soon to Google Play</span>
+    </div>
+    <img class="banner" src="../img/livingmars-banner.webp" alt="Moss, a small round robot with a sprout on its head, in front of a planet that is half red dust and half forest" width="1024" height="500">
+  </header>
+
+  <h2>A look inside</h2>
+  <div class="shots">
+    <img src="shot-land.webp" alt="A white rocket braking over glowing lava on a red planet" width="1280" height="720" loading="lazy">
+    <img src="shot-grow.webp" alt="A sea and pink and green forests growing after a perfect landing" width="1280" height="720" loading="lazy">
+    <img src="shot-worlds.webp" alt="The frosty world Frostcap with its ten levels" width="1280" height="720" loading="lazy">
+    <img src="shot-rockets.webp" alt="The rocket hangar with a golden rocket and its upgrades" width="1280" height="720" loading="lazy">
+  </div>
+
+  <h2>What's inside</h2>
+  <div class="feat">
+    <div><b>🪐 Five worlds</b><p>Fifty small planets to wake, from the Red Dunes to the lights of Nightglass, and a new planet every day.</p></div>
+    <div><b>🚀 Ten rockets</b><p>Each one flies its own way and can be upgraded with coins you earn by playing.</p></div>
+    <div><b>🦊 Twelve animals</b><p>Deer, whales, penguins, foxes and more move in when their home is ready.</p></div>
+    <div><b>🌱 Meet Moss</b><p>A little gardener robot who tells the story and helps when you are stuck.</p></div>
+    <div><b>📺 Made for the remote</b><p>Arrows and OK are all it takes, from the sofa.</p></div>
+    <div><b>🪶 Gentle landings</b><p>A setting that makes hard landings harmless, for younger players.</p></div>
+  </div>
+
+  <h2>For parents</h2>
+  <div class="parents">
+    <ul>
+      <li>No account, no chat, no ads from other companies, and no personal information collected.</li>
+      <li>Nothing to buy inside the game.</li>
+      <li>A More games panel shows our own other games and opens their Google Play pages.</li>
+      <li>Progress stays on the TV and works offline.</li>
+    </ul>
+    <p>Read the full <a href="privacy.html">privacy policy</a>. Questions: <a href="mailto:sumartechcorp@gmail.com">sumartechcorp@gmail.com</a></p>
+  </div>
+
+  <footer>© 2026 SUMAR_TECH · <a href="privacy.html">Privacy policy</a></footer>
+</div>
+</body>
+</html>
