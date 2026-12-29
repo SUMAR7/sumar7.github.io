@@ -61,6 +61,7 @@
   .soon { display: block; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
   h2 { font: 800 28px/1.15 "Bricolage Grotesque", sans-serif; margin: 0 0 14px; }
   section { padding: 34px 0; border-top: 1px solid var(--line); }
+  .trailer { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 18px; box-shadow: var(--shadow); background: #000; }
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .shots img { width: 100%; height: auto; border-radius: 18px; box-shadow: var(--shadow); background: var(--bg-2); }
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -96,7 +97,10 @@
     <img class="banner" src="../img/swell-rush-banner.webp" alt="Swell Rush: a rider on a hand-painted jet ski leaping off a green wave with coloured spray behind" width="1024" height="500">
   </header>
 
-  <!--TRAILER-->
+  <section aria-labelledby="trailer-h">
+    <h2 id="trailer-h">Trailer</h2>
+    <iframe class="trailer" src="https://www.youtube-nocookie.com/embed/P8T5YjyDxwY" title="Swell Rush official trailer" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </section>
 
   <section aria-labelledby="shots-h">
     <h2 id="shots-h">Screenshots</h2>
