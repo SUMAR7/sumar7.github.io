@@ -501,7 +501,7 @@
 
   /* Games */
   section.games { padding-top: 84px; padding-bottom: 40px; }
-  section.apps { padding-top: 40px; }
+  section.more-games, section.apps { padding-top: 40px; }
   .card.more { background: var(--bg-2); box-shadow: none; border: 2px dashed var(--line); }
   .card.more h3 { font-size: 24px; }
   .apps .grid { align-items: stretch; }
@@ -551,12 +551,15 @@
   .textlink:hover { color: var(--accent); }
   @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover, .btn:active { transform: none; } }
 
-  .featured { display: grid; grid-template-columns: 1.25fr 1fr; margin-bottom: 22px; }
-  .featured .banner { aspect-ratio: auto; min-height: 100%; display: flex; align-items: center; background: linear-gradient(180deg, #4d4bb8, #3b3496); }
-  .featured .banner img { height: auto; }
-  .featured .body { padding: 30px 32px 32px; }
-  .featured .title h3 { font-size: 32px; }
-  .featured p.pitch { font-size: 17px; }
+  /* One highlight per card. .top is the gold one; the script at the end of the page adds "New"
+     to a card for 30 days after its data-released date, so nothing has to be taken down by hand. */
+  .hl { display: flex; align-items: center; gap: 10px; margin: -22px -24px 0; padding: 10px 24px; background: var(--chip); color: var(--chip-ink); font-size: 15px; font-weight: 700; }
+  .hl b { padding: 3px 10px; border-radius: 99px; background: #1c1633; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .hl.top { background: #ffc54d; color: #1c1633; }
+  .hl.top b::before { content: "★ "; }
+  .hl.new { background: #c93c1e; color: #fff; }
+  .hl.new b { background: #fff; color: #a92f14; }
+  .card:has(.hl.top) { box-shadow: 0 0 0 3px #ffc54d, var(--shadow); }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 
   /* Footer */
@@ -572,8 +575,6 @@
   @media (max-width: 960px) {
     .hero-grid { grid-template-columns: 1fr; gap: 40px; padding-bottom: 96px; }
     .showcase { max-width: 560px; }
-    .featured { grid-template-columns: 1fr; }
-    .featured .banner { aspect-ratio: 1024 / 500; min-height: 0; }
     .grid { grid-template-columns: repeat(2, 1fr); }
     /* Two narrow cards to a row: the name and the status pill no longer fit side by side. */
     .grid .title { flex-wrap: wrap; row-gap: 10px; }
@@ -587,7 +588,8 @@
     .hero-grid { padding-top: 16px; }
     .hero p.lede { font-size: 17px; }
     .grid { grid-template-columns: 1fr; }
-    .featured .body, .card .body { padding: 20px; }
+    .card .body { padding: 20px; }
+    .hl { margin: -20px -20px 0; padding: 10px 20px; font-size: 15px; }
     /* One card to a row: there is room for the word again. */
     .btn-icon { flex: 0 0 auto; width: auto; padding: 12px 18px; }
     .btn-icon span { display: inline; }
@@ -651,60 +653,143 @@
   <section class="games wrap" id="games" aria-labelledby="games-h">
     <div class="section-head">
       <div>
-        <h2 id="games-h">Our games</h2>
-        <p>Every one is made with the same care: hand-tuned controls, bright art and sound that makes each tap feel good.</p>
+        <h2 id="games-h">Most played</h2>
+        <p>The games players pick most, made with the same care as all the others: hand-tuned controls, bright art and lively sound.</p>
       </div>
     </div>
 
-    <article class="card featured">
-      <a class="banner" href="https://wapas.me/play/" aria-label="Play Stack Drop in your browser">
-        <img src="/img/stack-drop-banner.webp" alt="Stack Drop: a tower of blue blocks. One tap. How high can you go?" width="1024" height="500">
-      </a>
-      <div class="body">
-        <div class="title">
-          <img src="/img/stack-drop-icon.webp" alt="" width="56" height="56">
-          <div>
-            <h3>Stack Drop</h3>
-            <div class="genre">Tower stacker · 1 tap</div>
-          </div>
-            <span class="status live">Out now</span>
-        </div>
-        <p class="pitch">Tap to drop. Anything over the edge gets sliced off, unless you land it perfectly. Climb past rooftops, through a storm and a golden sunset, all the way out to the stars.</p>
-        <ul class="chips" aria-label="Plays on, and how">
-          <li>Browser</li><li>Phone</li><li>Tablet</li><li>Android TV</li><li>PC</li><li class="how">Game pad</li><li class="how">TV remote</li>
-        </ul>
-        <div class="actions">
-          <a class="btn btn-accent" href="https://wapas.me/play/">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
-            Play in browser
-          </a>
-          <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.stackdrop"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-          <a class="btn btn-quiet" href="https://www.youtube.com/watch?v=IJO51HjutYM"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.3 6.2 5 3.2a.7.7 0 0 1 0 1.2l-5 3.2a.7.7 0 0 1-1.1-.6V8.8a.7.7 0 0 1 1.1-.6Z"/></svg><span>Trailer</span></a>
-        </div>
-      </div>
-    </article>
-
     <div class="grid">
       <article class="card">
-        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.molten" aria-label="Molten on Google Play">
-          <img src="/img/molten-banner.webp" alt="Molten: a finished emerald and violet swirl vase glowing on a plinth in the studio" width="1024" height="500" loading="lazy">
+        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.cubesolver" aria-label="Twistwise on Google Play">
+          <img src="/img/twistwise-banner.webp" alt="Twistwise: a 3x3 cube with its top layer part-way through a turn" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl top"><b>Top</b><span>10K+ downloads on Google Play</span></div>
           <div class="title">
-            <img src="/img/molten-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <img src="/img/twistwise-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
-              <h3>Molten</h3>
-              <div class="genre">Glassblowing studio · 50 levels · Offline</div>
+              <h3>Twistwise</h3>
+              <div class="genre">Cube solver &amp; tutor · 2x2 to 5x5</div>
             </div>
             <span class="status live">Out now</span>
           </div>
-          <p class="pitch">Gather glowing glass from the furnace, blow it up and shape it with your finger on the spinning glass to match each customer's order, then watch it cool into a finished vase, jar or lamp in the spotlight.</p>
+          <p class="pitch">Scan your scrambled cube with the camera, follow every turn in 3D with arrows on the cube, then learn to solve it yourself. Works offline, with no ad when it opens.</p>
           <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li class="how">Touch</li>
+            <li>Phone</li><li>Tablet</li><li class="how">Touch</li><li class="how">Camera</li>
           </ul>
           <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.molten"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-            <a class="btn btn-quiet" href="/molten/"><span>About the game</span></a>
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.cubesolver"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="btn btn-quiet" href="/twistwise/"><span>About the app</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.summithaul" aria-label="Summit Haul on Google Play">
+          <img src="/img/summit-haul-banner.webp" alt="Summit Haul: a red cargo truck driving through autumn hills" width="1024" height="500" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="hl top"><b>Top</b><span>5K+ downloads on Google Play</span></div>
+          <div class="title">
+            <img src="/img/summit-haul-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <div>
+              <h3>Summit Haul</h3>
+              <div class="genre">Cargo truck physics · gas &amp; brake</div>
+            </div>
+            <span class="status live">Out now</span>
+          </div>
+          <p class="pitch">Drive a little cargo truck up a very big mountain and keep the crates in the bed. Five worlds from Base Camp to the Summit, with rope bridges, jumps and steep climbs. Plays offline.</p>
+          <ul class="chips" aria-label="Plays on, and how">
+            <li>Phone</li><li>Tablet</li><li>Android TV</li><li class="how">Game pad</li><li class="how">TV remote</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.summithaul"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="btn btn-quiet btn-icon" href="https://youtu.be/GxdAh3ts9MI" title="Watch the Summit Haul trailer" aria-label="Watch the Summit Haul trailer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.3 6.2 5 3.2a.7.7 0 0 1 0 1.2l-5 3.2a.7.7 0 0 1-1.1-.6V8.8a.7.7 0 0 1 1.1-.6Z"/></svg><span>Trailer</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="banner" href="https://wapas.me/play/" aria-label="Play Stack Drop in your browser">
+          <img src="/img/stack-drop-banner.webp" alt="Stack Drop: a tower of blue blocks. One tap. How high can you go?" width="1024" height="500">
+        </a>
+        <div class="body">
+          <div class="hl top"><b>Top</b><span>1K+ downloads on Google Play</span></div>
+          <div class="title">
+            <img src="/img/stack-drop-icon.webp" alt="" width="56" height="56">
+            <div>
+              <h3>Stack Drop</h3>
+              <div class="genre">Tower stacker · 1 tap</div>
+            </div>
+              <span class="status live">Out now</span>
+          </div>
+          <p class="pitch">Tap to drop. Anything over the edge gets sliced off, unless you land it perfectly. Climb past rooftops, through a storm and a golden sunset, all the way out to the stars.</p>
+          <ul class="chips" aria-label="Plays on, and how">
+            <li>Browser</li><li>Phone</li><li>Tablet</li><li>Android TV</li><li>PC</li><li class="how">Game pad</li><li class="how">TV remote</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-accent" href="https://wapas.me/play/">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+              Play in browser
+            </a>
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.stackdrop"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="btn btn-quiet" href="https://www.youtube.com/watch?v=IJO51HjutYM"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.3 6.2 5 3.2a.7.7 0 0 1 0 1.2l-5 3.2a.7.7 0 0 1-1.1-.6V8.8a.7.7 0 0 1 1.1-.6Z"/></svg><span>Trailer</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.ropeswing" aria-label="Rope Swing on Google Play">
+          <img src="/img/rope-swing-banner.webp" alt="Rope Swing: a little orange swinging from a rope at sunset" width="1024" height="500" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="hl top"><b>Top</b><span>1K+ downloads on Google Play</span></div>
+          <div class="title">
+            <img src="/img/rope-swing-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <div>
+              <h3>Rope Swing</h3>
+              <div class="genre">Swing &amp; fly · hold to play</div>
+            </div>
+            <span class="status live">Out now</span>
+          </div>
+          <p class="pitch">Hold to swing, let go to fly. Grab the golden ring and hop across the sky.</p>
+          <ul class="chips" aria-label="Plays on, and how">
+            <li>Phone</li><li>Tablet</li><li>Android TV</li><li>PC</li><li class="how">Game pad</li><li class="how">TV remote</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.ropeswing"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="games more-games wrap" id="more-games" aria-labelledby="more-h">
+    <div class="section-head">
+      <div>
+        <h2 id="more-h">More games</h2>
+        <p>Newest first. Pick one for your phone, your tablet or the big screen.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <a class="banner" href="/swell-rush/" aria-label="About Swell Rush">
+          <img src="/img/swell-rush-banner.webp" alt="Swell Rush: a rider on a hand-painted jet ski leaping off a green wave" width="1024" height="500" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="hl" data-released="2026-12-29"><span>Real rolling waves</span></div>
+          <div class="title">
+            <img src="/img/swell-rush-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <div>
+              <h3>Swell Rush</h3>
+              <div class="genre">Jet ski racing · Five places · Offline</div>
+            </div>
+            <span class="status live">Out now</span>
+          </div>
+          <p class="pitch">Race a hand-painted jet ski on real rolling waves. Drift, flip, land clean, and bring the colours back to an all-white fleet.</p>
+          <ul class="chips" aria-label="Plays on, and how">
+            <li>Phone</li><li>Tablet</li><li class="how">Touch</li><li class="how">Tilt</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.swellrush"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="btn btn-quiet" href="/swell-rush/"><span>About the game</span></a>
           </div>
         </div>
       </article>
@@ -713,6 +798,7 @@
           <img src="/img/livingmars-banner.webp" alt="Living Mars: a small round robot in front of a planet that is half red dust and half forest" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-12-23"><span>Bring a planet to life</span></div>
           <div class="title">
             <img src="/img/livingmars-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -736,6 +822,7 @@
           <img src="/img/tidepatrol-banner.webp" alt="Tide Patrol: the lifeguard and Buoy in his rescue vest by the red lifeguard tower" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-12-22"><span>41 rescue jobs</span></div>
           <div class="title">
             <img src="/img/tidepatrol-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -755,25 +842,26 @@
         </div>
       </article>
       <article class="card">
-        <a class="banner" href="/swell-rush/" aria-label="About Swell Rush">
-          <img src="/img/swell-rush-banner.webp" alt="Swell Rush: a rider on a hand-painted jet ski leaping off a green wave" width="1024" height="500" loading="lazy">
+        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.molten" aria-label="Molten on Google Play">
+          <img src="/img/molten-banner.webp" alt="Molten: a finished emerald and violet swirl vase glowing on a plinth in the studio" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-12-18"><span>Shape real-looking glass</span></div>
           <div class="title">
-            <img src="/img/swell-rush-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <img src="/img/molten-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
-              <h3>Swell Rush</h3>
-              <div class="genre">Jet ski racing · Five places · Offline</div>
+              <h3>Molten</h3>
+              <div class="genre">Glassblowing studio · 50 levels · Offline</div>
             </div>
             <span class="status live">Out now</span>
           </div>
-          <p class="pitch">Race a hand-painted jet ski on real rolling waves. Drift, flip, land clean, and bring the colours back to an all-white fleet.</p>
+          <p class="pitch">Gather glowing glass from the furnace, blow it up and shape it with your finger on the spinning glass to match each customer's order, then watch it cool into a finished vase, jar or lamp in the spotlight.</p>
           <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li class="how">Touch</li><li class="how">Tilt</li>
+            <li>Phone</li><li>Tablet</li><li class="how">Touch</li>
           </ul>
           <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.swellrush"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-            <a class="btn btn-quiet" href="/swell-rush/"><span>About the game</span></a>
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.molten"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="btn btn-quiet" href="/molten/"><span>About the game</span></a>
           </div>
         </div>
       </article>
@@ -782,6 +870,7 @@
           <img src="/img/carried-banner.webp" alt="Carried: a giant stag with trees for antlers standing over a dark forest under the stars" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-12-10"><span>Every level is a living giant</span></div>
           <div class="title">
             <img src="/img/carried-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -801,32 +890,11 @@
         </div>
       </article>
       <article class="card">
-        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.shadowstep" aria-label="Shadowstep: Ninja Assassin on Google Play">
-          <img src="/img/shadowstep-banner.webp" alt="Shadowstep: Ninja Assassin, a ninja slipping between pools of lamp light" width="1024" height="500" loading="lazy">
-        </a>
-        <div class="body">
-          <div class="title">
-            <img src="/img/shadowstep-icon.webp" alt="" width="56" height="56" loading="lazy">
-            <div>
-              <h3>Shadowstep: Ninja Assassin</h3>
-              <div class="genre">Stealth · One thumb · Offline</div>
-            </div>
-            <span class="status live">Out now</span>
-          </div>
-          <p class="pitch">Slip from shadow to shadow, strike guards from behind and never step into the torch light. Five gadgets, six worlds, and every level is proven winnable.</p>
-          <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li class="how">Touch</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.shadowstep"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
         <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.topple" aria-label="Topple on Google Play">
           <img src="/img/topple-banner.webp" alt="Topple: a curving line of rainbow dominoes toppling across a wooden table" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-12-08"><span>Every domino plays a note</span></div>
           <div class="title">
             <img src="/img/topple-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -850,6 +918,7 @@
           <img src="/img/honkout-banner.webp" alt="Honk Out!: cartoon cars jammed in a colourful car park" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-12-08"><span>Eight little towns</span></div>
           <div class="title">
             <img src="/img/honkout-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -873,6 +942,7 @@
           <img src="/img/gooddog-banner.webp" alt="Good Dog!: a happy corgi with a red collar and a gold bone tag, waving a paw in front of a blue sunburst" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-12-03"><span>Daily Treats to come back for</span></div>
           <div class="title">
             <img src="/img/gooddog-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -892,10 +962,58 @@
         </div>
       </article>
       <article class="card">
+        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.shadowstep" aria-label="Shadowstep: Ninja Assassin on Google Play">
+          <img src="/img/shadowstep-banner.webp" alt="Shadowstep: Ninja Assassin, a ninja slipping between pools of lamp light" width="1024" height="500" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="hl" data-released="2026-11-28"><span>Every level proven winnable</span></div>
+          <div class="title">
+            <img src="/img/shadowstep-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <div>
+              <h3>Shadowstep: Ninja Assassin</h3>
+              <div class="genre">Stealth · One thumb · Offline</div>
+            </div>
+            <span class="status live">Out now</span>
+          </div>
+          <p class="pitch">Slip from shadow to shadow, strike guards from behind and never step into the torch light. Five gadgets, six worlds, and every level is proven winnable.</p>
+          <ul class="chips" aria-label="Plays on, and how">
+            <li>Phone</li><li>Tablet</li><li class="how">Touch</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.shadowstep"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="banner" href="/kidslearning/" aria-label="About Kids Learning ABC &amp; 123">
+          <img src="/img/kidslearning-banner.webp" alt="Kids Learning ABC &amp; 123: Ollie the owl with a graduation cap next to colorful letters and numbers" width="1024" height="500" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="hl" data-released="2026-11-27"><span>Every word read aloud</span></div>
+          <div class="title">
+            <img src="/img/kidslearning-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <div>
+              <h3>Kids Learning ABC &amp; 123</h3>
+              <div class="genre">Kids learning · Letters &amp; counting · Offline</div>
+            </div>
+            <span class="status live">Out now</span>
+          </div>
+          <p class="pitch">A cartoon picture book with Ollie the owl: learn A to Z and count to 10, then draw a line from A to Apple, find every B and fill the basket. Every word is read aloud, and it all plays with the TV remote.</p>
+          <ul class="chips" aria-label="Plays on, and how">
+            <li>TV</li><li>Phone</li><li>Tablet</li><li class="how">Remote</li><li class="how">Touch</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.kidslearning"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="btn btn-quiet" href="/kidslearning/"><span>About the game</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
         <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.duckmigration" aria-label="Waddle Wings on Google Play">
           <img src="/img/waddlewings-banner.webp" alt="Waddle Wings: a yellow duck leading a line of ducklings across a pond under a rainbow" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-11-25"><span>Made for the TV remote</span></div>
           <div class="title">
             <img src="/img/waddlewings-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -914,10 +1032,59 @@
         </div>
       </article>
       <article class="card">
+        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.scrapcrane" aria-label="Scrap Crane on Google Play">
+          <img src="/img/scrapcrane-banner.webp" alt="Scrap Crane: a yellow magnet crane in a desert junkyard between a car press and a shredder" width="1024" height="500" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="hl" data-released="2026-11-19"><span>Rescue rare classics</span></div>
+          <div class="title">
+            <img src="/img/scrapcrane-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <div>
+              <h3>Scrap Crane</h3>
+              <div class="genre">Junkyard physics · Offline</div>
+            </div>
+            <span class="status live">Out now</span>
+          </div>
+          <p class="pitch">Swing a giant magnet crane, crush wrecks in the car press, feed the shredder and rescue rare classics to the restoration pad. Upgrade your crane and paint it gold.</p>
+          <ul class="chips" aria-label="Plays on, and how">
+            <li>Phone</li><li>Tablet</li><li>Android TV</li><li class="how">Touch</li><li class="how">TV remote</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.scrapcrane"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="btn btn-quiet" href="/scrapcrane/"><span>About the game</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="banner" href="/carwashdetailing/" aria-label="About Car Wash Simulator: Detailing">
+          <img src="/img/carwashdetailing-banner.webp" alt="Car Wash Simulator: an orange supercar, one half caked in mud and the other half washed and shining" width="1024" height="500" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="hl" data-released="2026-11-17"><span>Mud to mirror shine</span></div>
+          <div class="title">
+            <img src="/img/carwashdetailing-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <div>
+              <h3>Car Wash Simulator: Detailing</h3>
+              <div class="genre">Car detailing · 3D simulation</div>
+            </div>
+            <span class="status live">Out now</span>
+          </div>
+          <p class="pitch">Power wash muddy supercars, 4x4s and big trucks. Hammer out dents, sand away rust, foam, rinse and polish to a mirror shine, then park them in the owner&rsquo;s bay.</p>
+          <ul class="chips" aria-label="Plays on, and how">
+            <li>Phone</li><li>Tablet</li><li class="how">Touch</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.carwashdetailing"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="btn btn-quiet" href="/carwashdetailing/"><span>About the game</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
         <a class="banner" href="/naughtypaws/" aria-label="About Naughty Paws">
           <img src="/img/naughtypaws-banner.webp" alt="Naughty Paws: a ginger and white cat peeking over a table edge in a spotlight, next to a coffee mug" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-11-13"><span>Be the naughty cat</span></div>
           <div class="title">
             <img src="/img/naughtypaws-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -941,6 +1108,7 @@
           <img src="/img/skyport-banner.webp" alt="Skyport Isles: a red toy plane lining up with an island runway" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-11-12"><span>Sixty flights, five islands</span></div>
           <div class="title">
             <img src="/img/skyport-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -960,10 +1128,35 @@
         </div>
       </article>
       <article class="card">
+        <a class="banner" href="/dabby/" aria-label="About Dabby's Color Studio">
+          <img src="/img/dabby-banner.webp" alt="Dabby's Color Studio: Dabby the blue paint drop holding a brush in front of a rainbow" width="1024" height="500" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="hl" data-released="2026-11-12"><span>200 hand-drawn pictures</span></div>
+          <div class="title">
+            <img src="/img/dabby-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <div>
+              <h3>Dabby's Color Studio</h3>
+              <div class="genre">Kids coloring · 200 pictures · Offline</div>
+            </div>
+            <span class="status live">Out now</span>
+          </div>
+          <p class="pitch">Swipe to paint 200 hand-drawn pictures in 26 packs: animals, dinosaurs, treats, vehicles, space, fairy tales and more. The brush stays inside the lines, and every level unlocks new colors, sparkly fills and stickers.</p>
+          <ul class="chips" aria-label="Plays on, and how">
+            <li>Phone</li><li>Tablet</li><li class="how">Touch</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.dabby"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="btn btn-quiet" href="/dabby/"><span>About the game</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
         <a class="banner" href="/crowndrop/" aria-label="About Crown Drop">
           <img src="/img/crowndrop-banner.webp" alt="Crown Drop: a golden crown on an airdrop crate under a parachute" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-11-10"><span>Three-minute matches</span></div>
           <div class="title">
             <img src="/img/crowndrop-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -983,33 +1176,35 @@
         </div>
       </article>
       <article class="card">
-        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.paintpanic" aria-label="Paint Panic on Google Play">
-          <img src="/img/paint-panic-banner.webp" alt="Paint Panic: paint rollers covering an arena floor in colour" width="1024" height="500" loading="lazy">
+        <a class="banner" href="/bloomfall/" aria-label="About Bloomfall">
+          <img src="/img/bloomfall-banner.webp" alt="Bloomfall: a floating island garden of blossom trees in a pink sky" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-11-08"><span>200 levels, 25 seeds</span></div>
           <div class="title">
-            <img src="/img/paint-panic-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <img src="/img/bloomfall-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
-              <h3>Paint Panic</h3>
-              <div class="genre">Couch party · 1 to 4 players</div>
+              <h3>Bloomfall</h3>
+              <div class="genre">Falling seed · 3D sky garden</div>
             </div>
             <span class="status live">Out now</span>
           </div>
-          <p class="pitch">Grab a roller and paint the floor. When the timer runs out, whoever has painted the most wins. Up to four players on one screen with game pads or the TV remote, or play against bots. Seven arenas, eight power-ups, and one payment: no ads, nothing to buy inside.</p>
+          <p class="pitch">Hold to glide, let go to dive. Guide a tiny seed down through five skies, land it on glowing soil and grow your own floating garden. 200 levels and 25 seeds to unlock.</p>
           <ul class="chips" aria-label="Plays on, and how">
-            <li>Android TV</li><li>Phone</li><li>Tablet</li><li>PC</li><li class="how">Multiplayer</li><li class="how">Game pad</li><li class="how">TV remote</li>
+            <li>Phone</li><li>Tablet</li><li>Android TV</li><li class="how">Game pad</li><li class="how">TV remote</li>
           </ul>
           <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.paintpanic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.bloomfall"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
+            <a class="btn btn-quiet" href="/bloomfall/"><span>About the game</span></a>
           </div>
         </div>
       </article>
-
       <article class="card">
         <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.sparkbloom" aria-label="Sparkbloom on Google Play">
           <img src="/img/sparkbloom-banner.webp" alt="Sparkbloom: fireworks over a little town at night" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-10-30"><span>Over 1,000 levels</span></div>
           <div class="title">
             <img src="/img/sparkbloom-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -1027,36 +1222,35 @@
           </div>
         </div>
       </article>
-
       <article class="card">
-        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.summithaul" aria-label="Summit Haul on Google Play">
-          <img src="/img/summit-haul-banner.webp" alt="Summit Haul: a red cargo truck driving through autumn hills" width="1024" height="500" loading="lazy">
+        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.paintpanic" aria-label="Paint Panic on Google Play">
+          <img src="/img/paint-panic-banner.webp" alt="Paint Panic: paint rollers covering an arena floor in colour" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-10-26"><span>Up to 4 players on one screen</span></div>
           <div class="title">
-            <img src="/img/summit-haul-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <img src="/img/paint-panic-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
-              <h3>Summit Haul</h3>
-              <div class="genre">Cargo truck physics · gas &amp; brake</div>
+              <h3>Paint Panic</h3>
+              <div class="genre">Couch party · 1 to 4 players</div>
             </div>
             <span class="status live">Out now</span>
           </div>
-          <p class="pitch">Drive a little cargo truck up a very big mountain and keep the crates in the bed. Five worlds from Base Camp to the Summit, with rope bridges, jumps and steep climbs. Plays offline.</p>
+          <p class="pitch">Grab a roller and paint the floor. When the timer runs out, whoever has painted the most wins. Up to four players on one screen with game pads or the TV remote, or play against bots. Seven arenas, eight power-ups, and one payment: no ads, nothing to buy inside.</p>
           <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li>Android TV</li><li class="how">Game pad</li><li class="how">TV remote</li>
+            <li>Android TV</li><li>Phone</li><li>Tablet</li><li>PC</li><li class="how">Multiplayer</li><li class="how">Game pad</li><li class="how">TV remote</li>
           </ul>
           <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.summithaul"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-            <a class="btn btn-quiet btn-icon" href="https://youtu.be/GxdAh3ts9MI" title="Watch the Summit Haul trailer" aria-label="Watch the Summit Haul trailer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.3 6.2 5 3.2a.7.7 0 0 1 0 1.2l-5 3.2a.7.7 0 0 1-1.1-.6V8.8a.7.7 0 0 1 1.1-.6Z"/></svg><span>Trailer</span></a>
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.paintpanic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
           </div>
         </div>
       </article>
-
       <article class="card">
         <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.mislaid" aria-label="Mislaid on Google Play">
           <img src="/img/mislaid-banner.webp" alt="Mislaid: Hidden Objects. A hand-drawn town full of lost things" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-10-20"><span>A whole town, drawn by hand</span></div>
           <div class="title">
             <img src="/img/mislaid-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -1074,81 +1268,12 @@
           </div>
         </div>
       </article>
-
-      <article class="card">
-        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.ropeswing" aria-label="Rope Swing on Google Play">
-          <img src="/img/rope-swing-banner.webp" alt="Rope Swing: a little orange swinging from a rope at sunset" width="1024" height="500" loading="lazy">
-        </a>
-        <div class="body">
-          <div class="title">
-            <img src="/img/rope-swing-icon.webp" alt="" width="56" height="56" loading="lazy">
-            <div>
-              <h3>Rope Swing</h3>
-              <div class="genre">Swing &amp; fly · hold to play</div>
-            </div>
-            <span class="status live">Out now</span>
-          </div>
-          <p class="pitch">Hold to swing, let go to fly. Grab the golden ring and hop across the sky.</p>
-          <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li>Android TV</li><li>PC</li><li class="how">Game pad</li><li class="how">TV remote</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.ropeswing"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="banner">
-          <img src="/img/dribble-home-banner.webp" alt="Dribble Home: a player chips a football over a hurdle" width="1024" height="500" loading="lazy">
-        </div>
-        <div class="body">
-          <div class="title">
-            <img src="/img/dribble-home-icon.webp" alt="" width="56" height="56" loading="lazy">
-            <div>
-              <h3>Dribble Home</h3>
-              <div class="genre">Football runner · 2 thumbs</div>
-            </div>
-            <span class="status live">Out now</span>
-          </div>
-          <p class="pitch">Two thumbs, one ball: chip, lob and juggle it all the way to the big final.</p>
-          <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li>PC</li><li class="how">Game pad</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.dribblehome"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="banner">
-          <img src="/img/tick-town-banner.webp" alt="Tick Town: a big clock showing ten past ten beside a row of waving, colourful little monsters" width="1024" height="500" loading="lazy">
-        </div>
-        <div class="body">
-          <div class="title">
-            <img src="/img/tick-town-icon.webp" alt="" width="56" height="56" loading="lazy">
-            <div>
-              <h3>Tick Town</h3>
-              <div class="genre">Learn to tell the time · ages 3–9</div>
-            </div>
-            <span class="status live">Out now</span>
-          </div>
-          <p class="pitch">Every guest at the Tick Town Hotel holds up a card showing when they want breakfast, a bath or a nap. Watch the big clock, and tap each guest when the time matches. Children learn to tell the time by reading a real clock, again and again. No ads, no data collected.</p>
-          <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li>PC</li><li class="how">Touch</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.ticktown"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-          </div>
-        </div>
-      </article>
-
       <article class="card">
         <a class="banner" href="https://www.youtube.com/watch?v=5raduW58EOc" aria-label="Watch the Spell Crane trailer">
           <img src="/img/spell-crane-banner.webp" alt="Spell Crane: the words SPELL CRANE in letter tiles, with a crane holding a tile" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-10-10"><span>Your words become real things</span></div>
           <div class="title">
             <img src="/img/spell-crane-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -1172,6 +1297,7 @@
           <img src="/img/paperwind-banner.webp" alt="Paperwind: a paper plane gliding over a canyon at sunset" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-10-08"><span>A calm flight to unwind</span></div>
           <div class="title">
             <img src="/img/paperwind-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -1190,147 +1316,52 @@
           </div>
         </div>
       </article>
-
       <article class="card">
-        <a class="banner" href="/kidslearning/" aria-label="About Kids Learning ABC &amp; 123">
-          <img src="/img/kidslearning-banner.webp" alt="Kids Learning ABC &amp; 123: Ollie the owl with a graduation cap next to colorful letters and numbers" width="1024" height="500" loading="lazy">
-        </a>
+        <div class="banner">
+          <img src="/img/dribble-home-banner.webp" alt="Dribble Home: a player chips a football over a hurdle" width="1024" height="500" loading="lazy">
+        </div>
         <div class="body">
+          <div class="hl" data-released="2026-09-19"><span>All the way to the big final</span></div>
           <div class="title">
-            <img src="/img/kidslearning-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <img src="/img/dribble-home-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
-              <h3>Kids Learning ABC &amp; 123</h3>
-              <div class="genre">Kids learning · Letters &amp; counting · Offline</div>
+              <h3>Dribble Home</h3>
+              <div class="genre">Football runner · 2 thumbs</div>
             </div>
             <span class="status live">Out now</span>
           </div>
-          <p class="pitch">A cartoon picture book with Ollie the owl: learn A to Z and count to 10, then draw a line from A to Apple, find every B and fill the basket. Every word is read aloud, and it all plays with the TV remote.</p>
+          <p class="pitch">Two thumbs, one ball: chip, lob and juggle it all the way to the big final.</p>
           <ul class="chips" aria-label="Plays on, and how">
-            <li>TV</li><li>Phone</li><li>Tablet</li><li class="how">Remote</li><li class="how">Touch</li>
+            <li>Phone</li><li>Tablet</li><li>PC</li><li class="how">Game pad</li>
           </ul>
           <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.kidslearning"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-            <a class="btn btn-quiet" href="/kidslearning/"><span>About the game</span></a>
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.dribblehome"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
           </div>
         </div>
       </article>
       <article class="card">
-        <a class="banner" href="/dabby/" aria-label="About Dabby's Color Studio">
-          <img src="/img/dabby-banner.webp" alt="Dabby's Color Studio: Dabby the blue paint drop holding a brush in front of a rainbow" width="1024" height="500" loading="lazy">
-        </a>
+        <div class="banner">
+          <img src="/img/tick-town-banner.webp" alt="Tick Town: a big clock showing ten past ten beside a row of waving, colourful little monsters" width="1024" height="500" loading="lazy">
+        </div>
         <div class="body">
+          <div class="hl" data-released="2026-09-14"><span>Learn by reading a real clock</span></div>
           <div class="title">
-            <img src="/img/dabby-icon.webp" alt="" width="56" height="56" loading="lazy">
+            <img src="/img/tick-town-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
-              <h3>Dabby's Color Studio</h3>
-              <div class="genre">Kids coloring · 200 pictures · Offline</div>
+              <h3>Tick Town</h3>
+              <div class="genre">Learn to tell the time · ages 3–9</div>
             </div>
             <span class="status live">Out now</span>
           </div>
-          <p class="pitch">Swipe to paint 200 hand-drawn pictures in 26 packs: animals, dinosaurs, treats, vehicles, space, fairy tales and more. The brush stays inside the lines, and every level unlocks new colors, sparkly fills and stickers.</p>
+          <p class="pitch">Every guest at the Tick Town Hotel holds up a card showing when they want breakfast, a bath or a nap. Watch the big clock, and tap each guest when the time matches. Children learn to tell the time by reading a real clock, again and again. No ads, no data collected.</p>
           <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li class="how">Touch</li>
+            <li>Phone</li><li>Tablet</li><li>PC</li><li class="how">Touch</li>
           </ul>
           <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.dabby"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-            <a class="btn btn-quiet" href="/dabby/"><span>About the game</span></a>
+            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.ticktown"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
           </div>
         </div>
       </article>
-      <article class="card">
-        <a class="banner" href="/bloomfall/" aria-label="About Bloomfall">
-          <img src="/img/bloomfall-banner.webp" alt="Bloomfall: a floating island garden of blossom trees in a pink sky" width="1024" height="500" loading="lazy">
-        </a>
-        <div class="body">
-          <div class="title">
-            <img src="/img/bloomfall-icon.webp" alt="" width="56" height="56" loading="lazy">
-            <div>
-              <h3>Bloomfall</h3>
-              <div class="genre">Falling seed · 3D sky garden</div>
-            </div>
-            <span class="status live">Out now</span>
-          </div>
-          <p class="pitch">Hold to glide, let go to dive. Guide a tiny seed down through five skies, land it on glowing soil and grow your own floating garden. 200 levels and 25 seeds to unlock.</p>
-          <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li>Android TV</li><li class="how">Game pad</li><li class="how">TV remote</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.bloomfall"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-            <a class="btn btn-quiet" href="/bloomfall/"><span>About the game</span></a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="banner" href="/carwashdetailing/" aria-label="About Car Wash Simulator: Detailing">
-          <img src="/img/carwashdetailing-banner.webp" alt="Car Wash Simulator: an orange supercar, one half caked in mud and the other half washed and shining" width="1024" height="500" loading="lazy">
-        </a>
-        <div class="body">
-          <div class="title">
-            <img src="/img/carwashdetailing-icon.webp" alt="" width="56" height="56" loading="lazy">
-            <div>
-              <h3>Car Wash Simulator: Detailing</h3>
-              <div class="genre">Car detailing · 3D simulation</div>
-            </div>
-            <span class="status live">Out now</span>
-          </div>
-          <p class="pitch">Power wash muddy supercars, 4x4s and big trucks. Hammer out dents, sand away rust, foam, rinse and polish to a mirror shine, then park them in the owner&rsquo;s bay.</p>
-          <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li class="how">Touch</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.carwashdetailing"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-            <a class="btn btn-quiet" href="/carwashdetailing/"><span>About the game</span></a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.scrapcrane" aria-label="Scrap Crane on Google Play">
-          <img src="/img/scrapcrane-banner.webp" alt="Scrap Crane: a yellow magnet crane in a desert junkyard between a car press and a shredder" width="1024" height="500" loading="lazy">
-        </a>
-        <div class="body">
-          <div class="title">
-            <img src="/img/scrapcrane-icon.webp" alt="" width="56" height="56" loading="lazy">
-            <div>
-              <h3>Scrap Crane</h3>
-              <div class="genre">Junkyard physics · Offline</div>
-            </div>
-            <span class="status live">Out now</span>
-          </div>
-          <p class="pitch">Swing a giant magnet crane, crush wrecks in the car press, feed the shredder and rescue rare classics to the restoration pad. Upgrade your crane and paint it gold.</p>
-          <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li>Android TV</li><li class="how">Touch</li><li class="how">TV remote</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.scrapcrane"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-            <a class="btn btn-quiet" href="/scrapcrane/"><span>About the game</span></a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <a class="banner" href="https://play.google.com/store/apps/details?id=com.sumartech.cubesolver" aria-label="Twistwise on Google Play">
-          <img src="/img/twistwise-banner.webp" alt="Twistwise: a 3x3 cube with its top layer part-way through a turn" width="1024" height="500" loading="lazy">
-        </a>
-        <div class="body">
-          <div class="title">
-            <img src="/img/twistwise-icon.webp" alt="" width="56" height="56" loading="lazy">
-            <div>
-              <h3>Twistwise</h3>
-              <div class="genre">Cube solver &amp; tutor · 2x2 to 5x5</div>
-            </div>
-            <span class="status live">Out now</span>
-          </div>
-          <p class="pitch">Scan your scrambled cube with the camera, follow every turn in 3D with arrows on the cube, then learn to solve it yourself. Works offline, with no ad when it opens.</p>
-          <ul class="chips" aria-label="Plays on, and how">
-            <li>Phone</li><li>Tablet</li><li class="how">Touch</li><li class="how">Camera</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.sumartech.cubesolver"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 1.8a1 1 0 0 0-.6.93v18.54a1 1 0 0 0 .6.92l10.1-10.2L3.6 1.8Zm11.5 8.3 2.9-2.93-11.2-6.3a1 1 0 0 0-.3-.1l8.6 9.33Zm0 3.8-8.6 9.33a1 1 0 0 0 .3-.1l11.2-6.3-2.9-2.93Zm1.4-1.9 3.3-1.86c.8-.45.8-1.63 0-2.08l-3.3-1.87-2.1 2.9 2.1 2.91Z"/></svg><span>Get it on Google Play</span></a>
-            <a class="btn btn-quiet" href="/twistwise/"><span>About the app</span></a>
-          </div>
-        </div>
-      </article>
-
-
     </div>
   </section>
 
@@ -1347,6 +1378,7 @@
           <img src="/img/lanewise-banner.webp" alt="LaneWise: a smiling yellow car driving down a road under the words Pass your driving test" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-11-13"><span>Mock tests in the official format</span></div>
           <div class="title">
             <img src="/img/lanewise-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -1373,6 +1405,7 @@
           <img src="/img/citizenwise-banner.webp" alt="CitizenWise: a dark blue passport with a gold star and a green tick, under the words Pass the US citizenship test" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-11-28"><span>2025 and 2008 tests</span></div>
           <div class="title">
             <img src="/img/citizenwise-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -1396,6 +1429,7 @@
           <img src="/img/stayvalid-banner.webp" alt="StayValid: UAE renewals, gratuity and final settlement" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl" data-released="2026-11-16"><span>Four languages, working shown</span></div>
           <div class="title">
             <img src="/img/stayvalid-icon.webp" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -1423,6 +1457,7 @@
           <img src="/img/masjid-banner.webp" alt="Masjid: manage and follow your masjid. Jamaat times, azan, announcements and giving" width="1024" height="500" loading="lazy">
         </a>
         <div class="body">
+          <div class="hl"><span>Your masjid&rsquo;s own jamaat times</span></div>
           <div class="title">
             <img src="/masjid/img/icon.png" alt="" width="56" height="56" loading="lazy">
             <div>
@@ -1489,5 +1524,16 @@
   </div>
 </footer>
 
+<script>
+  document.querySelectorAll('.hl[data-released]').forEach(function (h) {
+    var days = (Date.now() - Date.parse(h.dataset.released)) / 864e5;
+    if (days >= 0 && days <= 30) {
+      var b = document.createElement('b');
+      b.textContent = 'New';
+      h.prepend(b);
+      h.classList.add('new');
+    }
+  });
+</script>
 </body>
 </html>
